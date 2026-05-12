@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Vale — Countryside Boutique Hotel</title>
+  <meta name="description" content="Maison Vale is a refined countryside boutique hotel concept in the Cotswolds, created as a Nexora Systems hospitality demo." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --olive-black: #0F1210;
+      --olive-deep: #151A16;
+      --cream: #F3EFE6;
+      --cream-2: #E7DFD0;
+      --stone: #B9AD9A;
+      --sage: #7E8F78;
+      --gold: #B89A62;
+      --clay: #5B4636;
+      --line: #2B3029;
+      --white-soft: rgba(243, 239, 230, 0.86);
+      --muted: rgba(243, 239, 230, 0.64);
+      --max: 1180px;
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow: 0 30px 90px rgba(0,0,0,.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--cream);
+      color: var(--olive-black);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+    button, input, select, textarea { font: inherit; }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: .74rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--sage);
+      box-shadow: 0 0 0 6px rgba(126,143,120,.12);
+    }
+
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      line-height: .98;
+      letter-spacing: -.045em;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(4rem, 9vw, 8.8rem);
+      max-width: 1010px;
+    }
+
+    h2 {
+      font-size: clamp(2.7rem, 5.8vw, 6rem);
+      max-width: 930px;
+    }
+
+    h3 {
+      font-size: clamp(1.75rem, 3vw, 2.65rem);
+    }
+
+    p {
+      color: rgba(15,18,16,.72);
+      font-size: 1rem;
+    }
+
+    .dark p { color: var(--muted); }
+
+    .lead {
+      font-size: clamp(1.06rem, 1.7vw, 1.34rem);
+      color: rgba(15,18,16,.72);
+      max-width: 760px;
+    }
+
+    .dark .lead { color: rgba(243,239,230,.78); }
+
+    .btn {
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: .92rem;
+      font-weight: 800;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--olive-black);
+      color: var(--cream);
+      box-shadow: 0 20px 55px rgba(15,18,16,.18);
+    }
+
+    .dark .btn-primary {
+      background: var(--cream);
+      color: var(--olive-black);
+    }
+
+    .btn-primary:hover { background: var(--clay); color: var(--cream); }
+
+    .btn-secondary {
+      border-color: rgba(15,18,16,.14);
+      background: rgba(255,255,255,.26);
+      color: var(--olive-black);
+      backdrop-filter: blur(14px);
+    }
+
+    .dark .btn-secondary {
+      color: var(--cream);
+      border-color: rgba(243,239,230,.16);
+      background: rgba(243,239,230,.06);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(184,154,98,.62);
+      color: var(--gold);
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      background: rgba(243,239,230,.78);
+      border-bottom: 1px solid rgba(15,18,16,.08);
+      backdrop-filter: blur(20px);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .wordmark {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem;
+      letter-spacing: -.04em;
+      font-weight: 700;
+      color: var(--olive-black);
+    }
+
+    .wordmark span {
+      display: block;
+      font-family: Inter, sans-serif;
+      font-size: .62rem;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      color: var(--sage);
+      margin-top: -5px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: rgba(15,18,16,.66);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover { color: var(--olive-black); }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,18,16,.14);
+      background: rgba(255,255,255,.28);
+      color: var(--olive-black);
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 86px;
+      left: 20px;
+      right: 20px;
+      z-index: 90;
+      border: 1px solid rgba(15,18,16,.1);
+      background: rgba(243,239,230,.98);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 20px;
+    }
+
+    .mobile-menu.open { display: grid; gap: 16px; }
+
+    .section { padding: 112px 0; position: relative; }
+
+    .hero {
+      min-height: 100vh;
+      padding-top: 76px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      background:
+        linear-gradient(90deg, rgba(243,239,230,.98), rgba(243,239,230,.8), rgba(243,239,230,.36)),
+        linear-gradient(180deg, rgba(243,239,230,.08), rgba(243,239,230,1) 96%),
+        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=80") center/cover;
+      transform: scale(1.02);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 660px;
+      height: 660px;
+      right: -260px;
+      bottom: -300px;
+      border-radius: 50%;
+      background: rgba(126,143,120,.18);
+      filter: blur(4px);
+      z-index: -2;
+    }
+
+    .hero-content {
+      padding: 100px 0 76px;
+      max-width: 1030px;
+    }
+
+    .hero .lead { margin-top: 24px; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-card {
+      margin-top: 76px;
+      max-width: 930px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border: 1px solid rgba(15,18,16,.1);
+      background: rgba(243,239,230,.74);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 26px 90px rgba(15,18,16,.12);
+    }
+
+    .hero-card div {
+      padding: 24px;
+      border-right: 1px solid rgba(15,18,16,.08);
+    }
+
+    .hero-card div:last-child { border-right: none; }
+
+    .hero-card span {
+      display: block;
+      color: var(--sage);
+      font-size: .74rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .hero-card strong {
+      display: block;
+      color: var(--olive-black);
+      font-size: .98rem;
+      line-height: 1.4;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: .88fr 1.12fr;
+      gap: 52px;
+      align-items: end;
+      margin-bottom: 56px;
+    }
+
+    .section-head p { max-width: 610px; justify-self: end; }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .room-card {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: rgba(255,255,255,.34);
+      border: 1px solid rgba(15,18,16,.1);
+      box-shadow: 0 22px 70px rgba(15,18,16,.08);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .room-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(184,154,98,.45);
+    }
+
+    .room-image {
+      min-height: 300px;
+      position: relative;
+      overflow: hidden;
+      background: #ddd;
+    }
+
+    .room-image::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(15,18,16,.06), rgba(15,18,16,.4)),
+        url("https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1400&q=80") center/cover;
+      transition: transform .6s ease;
+    }
+
+    .room-card:hover .room-image::before { transform: scale(1.06); }
+
+    .room-card:nth-child(2) .room-image::before {
+      background:
+        linear-gradient(180deg, rgba(15,18,16,.06), rgba(15,18,16,.4)),
+        url("https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1400&q=80") center/cover;
+    }
+
+    .room-card:nth-child(3) .room-image::before {
+      background:
+        linear-gradient(180deg, rgba(15,18,16,.06), rgba(15,18,16,.4)),
+        url("https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=80") center/cover;
+    }
+
+    .room-badge {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      z-index: 2;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(243,239,230,.84);
+      color: var(--olive-black);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+    }
+
+    .room-body { padding: 28px; }
+    .room-body p { margin-top: 12px; }
+
+    .room-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 22px;
+      margin-top: 22px;
+      border-top: 1px solid rgba(15,18,16,.1);
+      color: rgba(15,18,16,.66);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .experience {
+      background: var(--olive-black);
+      color: var(--cream);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .experience::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(184,154,98,.16), transparent 34%),
+        radial-gradient(circle at 80% 70%, rgba(126,143,120,.16), transparent 32%);
+    }
+
+    .experience-layout {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .experience-copy p { margin-top: 22px; }
+
+    .experience-visual {
+      min-height: 600px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(243,239,230,.12);
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(180deg, rgba(15,18,16,.1), rgba(15,18,16,.64)),
+        url("https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1600&q=80") center/cover;
+    }
+
+    .experience-list {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      list-style: none;
+    }
+
+    .experience-list li {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(243,239,230,.12);
+      background: rgba(243,239,230,.06);
+      color: rgba(243,239,230,.82);
+      font-weight: 700;
+    }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .amenity {
+      min-height: 190px;
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.34);
+      border: 1px solid rgba(15,18,16,.1);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .amenity:hover {
+      transform: translateY(-5px);
+      border-color: rgba(126,143,120,.46);
+    }
+
+    .amenity span {
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(126,143,120,.16);
+      color: var(--sage);
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+
+    .booking {
+      background:
+        linear-gradient(180deg, rgba(15,18,16,.96), rgba(15,18,16,.98)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=80") center/cover;
+      color: var(--cream);
+    }
+
+    .booking-box {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 42px;
+      align-items: start;
+      border-radius: 42px;
+      border: 1px solid rgba(243,239,230,.12);
+      background: rgba(243,239,230,.06);
+      backdrop-filter: blur(16px);
+      padding: clamp(28px, 5vw, 64px);
+      box-shadow: var(--shadow);
+    }
+
+    .booking-copy p { margin-top: 22px; }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .field { display: grid; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      color: rgba(243,239,230,.76);
+      font-size: .82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 16px;
+      border: 1px solid rgba(243,239,230,.14);
+      background: rgba(15,18,16,.46);
+      color: var(--cream);
+      padding: 0 15px;
+      outline: none;
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    textarea { min-height: 120px; resize: vertical; padding-top: 14px; }
+    input:focus, select:focus, textarea:focus { border-color: rgba(184,154,98,.78); background: rgba(15,18,16,.66); }
+    option { background: var(--olive-black); color: var(--cream); }
+
+    .location-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .location-card,
+    .map-card {
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(15,18,16,.1);
+      background: rgba(255,255,255,.34);
+      padding: 34px;
+      min-height: 420px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .map-card {
+      background:
+        linear-gradient(135deg, rgba(126,143,120,.18), rgba(184,154,98,.12)),
+        rgba(255,255,255,.34);
+    }
+
+    .map-card::before {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border-radius: 26px;
+      border: 1px solid rgba(15,18,16,.1);
+      background-image:
+        linear-gradient(rgba(15,18,16,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,18,16,.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .map-pin {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--olive-black);
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: 0 0 0 18px rgba(126,143,120,.12);
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .package-card {
+      padding: 30px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(15,18,16,.1);
+      background: rgba(255,255,255,.34);
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .package-card:hover { transform: translateY(-6px); border-color: rgba(184,154,98,.45); }
+    .package-card p { margin-top: 14px; }
+    .package-card .btn { margin-top: auto; align-self: flex-start; }
+
+    .final-cta {
+      text-align: center;
+      background:
+        radial-gradient(circle at center, rgba(126,143,120,.2), transparent 36%),
+        var(--olive-black);
+      color: var(--cream);
+    }
+
+    .final-cta h2, .final-cta p { margin-left: auto; margin-right: auto; }
+    .final-cta p { margin-top: 22px; }
+    .final-actions { margin-top: 34px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    footer {
+      background: #0A0D0B;
+      color: var(--cream);
+      padding: 54px 0 34px;
+      border-top: 1px solid rgba(243,239,230,.08);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .footer-grid p { color: var(--muted); margin-top: 12px; max-width: 420px; }
+    .footer-links { display: grid; gap: 10px; color: var(--muted); font-size: .92rem; font-weight: 700; }
+    .footer-links strong { color: var(--cream); margin-bottom: 4px; }
+    .footer-links a:hover { color: var(--gold); }
+    .credit { margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(243,239,230,.08); color: rgba(243,239,230,.55); font-size: .86rem; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1080px) {
+      .rooms-grid,
+      .packages-grid { grid-template-columns: 1fr; }
+      .amenities-grid { grid-template-columns: repeat(3, 1fr); }
+      .section-head,
+      .experience-layout,
+      .booking-box,
+      .location-layout { grid-template-columns: 1fr; }
+      .section-head p { justify-self: start; }
+      .experience-visual { min-height: 440px; }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links, .nav > .btn { display: none; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .section { padding: 82px 0; }
+      .hero { min-height: auto; }
+      .hero-content { padding: 82px 0 58px; }
+      .hero-card { grid-template-columns: 1fr; }
+      .hero-card div { border-right: none; border-bottom: 1px solid rgba(15,18,16,.08); }
+      .hero-card div:last-child { border-bottom: none; }
+      form { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .container { width: min(var(--max), calc(100% - 28px)); }
+      .hero-actions, .final-actions { width: 100%; }
+      .btn { width: 100%; }
+      .amenities-grid { grid-template-columns: 1fr; }
+      .experience-list { grid-template-columns: 1fr; }
+      .location-card, .map-card { min-height: 330px; padding: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="wordmark">Maison Vale<span>Cotswolds</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#rooms">Rooms</a>
+        <a href="#experience">Experience</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#location">Location</a>
+      </nav>
+      <a href="#booking" class="btn btn-primary">Request a Stay</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+      <a href="#rooms">Rooms</a>
+      <a href="#experience">Experience</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#location">Location</a>
+      <a href="#booking" class="btn btn-primary">Request a Stay</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-content reveal">
+        <div class="eyebrow">Countryside Boutique Hotel</div>
+        <h1 style="margin-top: 24px;">A quiet countryside stay shaped by comfort, texture, and time.</h1>
+        <p class="lead">Maison Vale is a refined boutique hotel in the Cotswolds, created for slow mornings, warm interiors, and considered hospitality.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary">Request a Stay</a>
+          <a href="#rooms" class="btn btn-secondary">Explore Rooms</a>
+        </div>
+        <div class="hero-card" aria-label="Hotel highlights">
+          <div><span>Location</span><strong>Cotswolds, United Kingdom</strong></div>
+          <div><span>Experience</span><strong>Quiet luxury, garden mornings, private dining</strong></div>
+          <div><span>Rooms</span><strong>Suites designed for stillness, warmth, and rest</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rooms">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Stay</div>
+            <h2 style="margin-top: 22px;">Rooms designed for stillness, warmth, and rest.</h2>
+          </div>
+          <p>Each room at Maison Vale is shaped around natural textures, soft light, countryside quiet, and a slower rhythm of hospitality.</p>
+        </div>
+        <div class="rooms-grid">
+          <article class="room-card reveal">
+            <div class="room-image"><span class="room-badge">Garden View</span></div>
+            <div class="room-body">
+              <h3>The Garden Suite</h3>
+              <p>A spacious suite overlooking the garden with soft linen, warm stone, and a private sitting area.</p>
+              <div class="room-meta"><span>2 Guests</span><strong>From £420/night</strong></div>
+            </div>
+          </article>
+          <article class="room-card reveal">
+            <div class="room-image"><span class="room-badge">Countryside View</span></div>
+            <div class="room-body">
+              <h3>The Vale Room</h3>
+              <p>A refined room designed for quiet evenings, natural textures, and countryside views.</p>
+              <div class="room-meta"><span>2 Guests</span><strong>From £280/night</strong></div>
+            </div>
+          </article>
+          <article class="room-card reveal">
+            <div class="room-image"><span class="room-badge">Signature Suite</span></div>
+            <div class="room-body">
+              <h3>The Hearth Suite</h3>
+              <p>A premium suite with fireplace, freestanding bath, and private terrace.</p>
+              <div class="room-meta"><span>2 Guests</span><strong>From £560/night</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience dark" id="experience">
+      <div class="container experience-layout">
+        <div class="experience-copy reveal">
+          <div class="eyebrow">Signature Experience</div>
+          <h2 style="margin-top: 22px;">A slower kind of luxury.</h2>
+          <p class="lead">From morning coffee by the garden to private dinners by the fire, Maison Vale is built around the feeling of time becoming quieter.</p>
+          <ul class="experience-list">
+            <li>Garden breakfast</li>
+            <li>Private dining</li>
+            <li>Countryside walks</li>
+            <li>In-room wellness</li>
+          </ul>
+        </div>
+        <div class="experience-visual reveal" aria-label="Maison Vale lounge visual"></div>
+      </div>
+    </section>
+
+    <section class="section" id="amenities">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Amenities</div>
+            <h2 style="margin-top: 22px;">Everything considered. Nothing excessive.</h2>
+          </div>
+          <p>Maison Vale focuses on thoughtful details that make the stay feel effortless, intimate, and quietly memorable.</p>
+        </div>
+        <div class="amenities-grid">
+          <div class="amenity reveal"><span>01</span><h3>Garden Breakfast</h3></div>
+          <div class="amenity reveal"><span>02</span><h3>Private Dining Room</h3></div>
+          <div class="amenity reveal"><span>03</span><h3>Fireplace Lounge</h3></div>
+          <div class="amenity reveal"><span>04</span><h3>Wellness Treatments</h3></div>
+          <div class="amenity reveal"><span>05</span><h3>Chauffeur Transfers</h3></div>
+          <div class="amenity reveal"><span>06</span><h3>Event Hosting</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking dark" id="booking">
+      <div class="container booking-box reveal">
+        <div class="booking-copy">
+          <div class="eyebrow">Booking Request</div>
+          <h2 style="margin-top: 22px;">Request your stay.</h2>
+          <p>Share your preferred dates and guest details. The Maison Vale team will review availability and respond with suitable room options.</p>
+        </div>
+        <form name="maison-vale-booking" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="maison-vale-booking" />
+          <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" required /></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required /></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" /></div>
+          <div class="field"><label for="guests">Guests</label><select id="guests" name="guests"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select></div>
+          <div class="field"><label for="arrival">Arrival date</label><input id="arrival" name="arrival" type="date" /></div>
+          <div class="field"><label for="departure">Departure date</label><input id="departure" name="departure" type="date" /></div>
+          <div class="field"><label for="room">Preferred room</label><select id="room" name="room"><option>Garden Suite</option><option>Vale Room</option><option>Hearth Suite</option><option>Not sure yet</option></select></div>
+          <div class="field"><label for="occasion">Occasion</label><select id="occasion" name="occasion"><option>Leisure stay</option><option>Honeymoon</option><option>Private celebration</option><option>Retreat</option><option>Business stay</option></select></div>
+          <div class="field full"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell us about your stay..."></textarea></div>
+          <div class="field full"><button class="btn btn-primary" type="submit">Request Availability</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="location">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Location</div>
+            <h2 style="margin-top: 22px;">Tucked into the quiet edge of the Cotswolds.</h2>
+          </div>
+          <p>Maison Vale is imagined as a calm countryside retreat, close enough for arrival, far enough to feel like a true pause.</p>
+        </div>
+        <div class="location-layout">
+          <div class="location-card reveal">
+            <h3>Maison Vale</h3>
+            <p style="margin-top: 18px;">Rosewell Lane<br />Cotswolds, United Kingdom</p>
+            <p style="margin-top: 22px;">Designed for guests seeking quiet rooms, thoughtful hospitality, and a slower rhythm outside the city.</p>
+          </div>
+          <div class="map-card reveal"><div class="map-pin">MV</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="packages">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Guest Moments</div>
+            <h2 style="margin-top: 22px;">Stay for the room. Remember the rhythm.</h2>
+          </div>
+          <p>Curated stay concepts help guests imagine the kind of memory they are booking, not just the room they are reserving.</p>
+        </div>
+        <div class="packages-grid">
+          <article class="package-card reveal"><h3>Weekend Retreat</h3><p>Two quiet nights shaped around garden breakfast, countryside walks, and slow evenings by the fire.</p><a href="#booking" class="btn btn-secondary">Request Details</a></article>
+          <article class="package-card reveal"><h3>Private Celebration</h3><p>An intimate stay for birthdays, anniversaries, private dinners, and meaningful gatherings.</p><a href="#booking" class="btn btn-secondary">Request Details</a></article>
+          <article class="package-card reveal"><h3>Honeymoon Stay</h3><p>A softer escape with a signature suite, private dining, and considered details for two.</p><a href="#booking" class="btn btn-secondary">Request Details</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section final-cta dark">
+      <div class="container reveal">
+        <div class="eyebrow">Begin Your Stay</div>
+        <h2 style="margin-top: 22px;">Begin your stay at Maison Vale.</h2>
+        <p class="lead">A quieter room, a slower morning, and a countryside experience built around presence.</p>
+        <div class="final-actions">
+          <a href="#booking" class="btn btn-primary">Request a Stay</a>
+          <a href="#rooms" class="btn btn-secondary">Explore Rooms</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" class="wordmark" style="color: var(--cream);">Maison Vale<span>A Nexora Concept</span></a>
+        <p>A refined countryside boutique hotel in the Cotswolds.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <strong>Explore</strong>
+        <a href="#rooms">Rooms</a>
+        <a href="#experience">Experience</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#location">Location</a>
+      </nav>
+      <div class="footer-links">
+        <strong>Project Credit</strong>
+        <a href="https://nexora-system-os.pages.dev" target="_blank" rel="noopener">Concept website by Nexora Systems</a>
+      </div>
+    </div>
+    <div class="container"><p class="credit">© 2026 Maison Vale. Fictional hospitality concept created for Nexora Systems portfolio development.</p></div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuToggle.addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+    });
+
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => mobileMenu.classList.remove("open"));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
